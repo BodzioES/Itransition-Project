@@ -87,6 +87,10 @@ touched, and Fabric keeps per-activity status, duration and input/output for eve
 | Status | **Active** |
 | Schedule ID | `60bd33aa-29e4-49f1-8575-641ed4ca51a7` |
 
+The core pipeline runs at **06:00**, the weather notebook `nb_ingest_weather_kql` at **07:30** and
+the reference dataflow `df_ingest_fx_ecb` at **08:00** — all in **UTC+01:00** — so the three jobs do
+not overlap.
+
 Each morning the scheduler runs the full Bronze → Silver → Gold chain, so the warehouse and the
 report are refreshed before the working day starts. Because the DQ gate is part of the Silver stage,
 a bad nightly load fails the run and leaves the previous Gold snapshot intact. **Failure
@@ -187,8 +191,7 @@ Midtown zones dominate pickups.*
 
 ![Power BI air-quality page: combined column and line chart of total trips and PM2.5 by date for Q1 2024, plus two line charts of PM2.5 and NO2 daily averages from January 2024 to January 2026.](docs/screenshots/photo-2.png)
 
-*Figure 7 — Page 2: taxi demand and PM2.5 share the same weekly rhythm; NO2 stays in a narrow
-0.01–0.04 ppm band.*
+*Figure 7 — Page 2: the overlay of daily trips and PM2.5 does not show a strong relationship. Over the 92 days where both series exist (Q1 2024), the Pearson correlation is weak: r ≈ 0.15 for PM2.5 and r ≈ 0.11 for NO2. NO2 stays in a narrow 0.01–0.04 ppm band.*
 
 ![Power BI currency page: total revenue in EUR and USD by date for Q1 2024, and the USD per EUR exchange rate from 1999 to 2026.](docs/screenshots/photo-3.png)
 

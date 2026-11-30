@@ -45,6 +45,7 @@ Dataflow Gen2, `df_ingest_fx_ecb`, as a standalone reference implementation.
 | Source | ECB CSV (`EXR/D.USD.EUR.SP00.A`), anonymous Web connector |
 | Steps | promote headers → keep 6 columns → set types with the **`en-US`** culture → rename to snake_case → drop empty/non-positive rates → add `ingested_at_utc` |
 | Destination | `Lakehouse_Bronze` / `dbo` / **`fx_usd_eur_bronze_dataflow`**, update method **Replace** |
+| Schedule | daily at 08:00 (UTC+01:00), independent of `pl_master_e2e` (06:00) |
 | Output | 7 columns: `rate_date`, `currency`, `currency_denom`, `frequency`, `exchange_rate`, `obs_status`, `ingested_at_utc` |
 | Source code | [`dataflows/df_ingest_fx_ecb.pq`](../dataflows/df_ingest_fx_ecb.pq) (Power Query M) |
 
@@ -53,7 +54,9 @@ Dataflow Gen2, `df_ingest_fx_ecb`, as a standalone reference implementation.
   same issue does not exist in PySpark, where `cast("double")` is locale-independent.
 * **Isolation by design.** The dataflow writes to its **own** table and is **not** part of
   `pl_master_e2e`, so the production `fx_usd_eur_bronze` table (written by `nb_ingest_fx`) and the
-  nightly load are untouched. Both tables can be compared side by side in Bronze.
+  nightly load are untouched. It runs on its own 08:00 schedule, so it never competes with the 06:00
+  core run, and the production table `fx_usd_eur_bronze` is untouched. Both tables can be compared
+  side by side in Bronze.
 * **Conclusion.** For a flat CSV such as ECB, Dataflow Gen2 is a good, low-code fit. For OpenAQ
   (rate limits, nested JSON) the notebook approach above remains the better choice.
 
