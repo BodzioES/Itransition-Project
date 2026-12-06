@@ -5,7 +5,7 @@ This document describes three independent integrations built on the project's we
 NYC weather from the Open-Meteo API, enriched with derived columns. Each integration is self-contained
 and can be run separately from the core Fabric pipeline.
 
-Author: <FULL NAME> (Itransition Data Engineering course)
+Author: WPISZ IMIĘ I NAZWISKO (Itransition Data Engineering course)
 
 ## Overview
 
@@ -100,6 +100,10 @@ GROUP BY temp_band ORDER BY hours DESC;
 SELECT time, rows_written FROM weather_job_runs ORDER BY time DESC LIMIT 5;
 ```
 
+### Screenshot
+
+![Grafana dashboard NYC Weather](docs/screenshots/grafana.png)
+
 ### What the video shows
 
 * The workflow file with the cron schedule.
@@ -182,6 +186,10 @@ python discord_dq_bot.py
 | `!dq` | PASSED 23/23 |
 | `!dq bad` | FAILED, 16/23 passed, 7 failed checks |
 
+### Screenshot
+
+![Discord bot data quality report](docs/screenshots/discord.png)
+
 ### What the video shows
 
 * The data folder.
@@ -242,6 +250,10 @@ python export_weather_json.py [--start YYYY-MM-DD --end YYYY-MM-DD] [--out-dir <
 ```
 
 Without dates, the script exports the last 7 days ending yesterday.
+
+### Screenshot
+
+![E-mail sent by the Power Automate flow](docs/screenshots/email.png)
 
 ### What the video shows
 
