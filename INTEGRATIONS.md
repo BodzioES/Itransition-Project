@@ -5,7 +5,7 @@ This document describes three independent integrations built on the project's we
 NYC weather from the Open-Meteo API, enriched with derived columns. Each integration is self-contained
 and can be run separately from the core Fabric pipeline.
 
-Author: <FULL NAME> (Itransition Data Engineering course)
+Author: Albert Rogoziński
 
 ## Overview
 
