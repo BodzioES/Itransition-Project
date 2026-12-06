@@ -11,9 +11,9 @@ Author: <FULL NAME> (Itransition Data Engineering course)
 
 | Integration | Goal | Tools | Video |
 |-------------|------|-------|-------|
-| Grafana | Export enriched weather data periodically to a separate time-series database and visualize it in Grafana | Python, InfluxDB Cloud Serverless, Grafana Cloud, GitHub Actions | TODO (link) |
-| Great Expectations + Discord | Define data-quality checks with Great Expectations and trigger a data-quality report from a Discord bot | Python 3.12, Great Expectations 1.x, pandas, discord.py | TODO (link) |
-| Power Automate | Export a JSON file for a period, upload it via API to Dropbox, and let a cloud flow e-mail the report and send a notification | Python, Dropbox API, Power Automate, Office 365 Outlook, Gmail mobile app | TODO (link) |
+| Grafana | Export enriched weather data periodically to a separate time-series database and visualize it in Grafana | Python, InfluxDB Cloud Serverless, Grafana Cloud, GitHub Actions | https://www.loom.com/share/9bf8074d690546fc9735f9e7b4ba3e72 |
+| Great Expectations + Discord | Define data-quality checks with Great Expectations and trigger a data-quality report from a Discord bot | Python 3.12, Great Expectations 1.x, pandas, discord.py | https://www.loom.com/share/11740a1a929b4456bc52e4179bcdc3fc |
+| Power Automate | Export a JSON file for a period, upload it via API to Dropbox, and let a cloud flow e-mail the report and send a notification | Python, Dropbox API, Power Automate, Office 365 Outlook, Gmail mobile app | https://www.loom.com/share/6d80401ed0f04d0cbef3ff5025914276 |
 
 ## Shared data
 
